@@ -1,0 +1,53 @@
+<div class="container">
+  <div class="logout-button">
+    <button (click)="cerrarSesion()" class="btn-logout">
+      <i class="fas fa-sign-out-alt"></i>
+      Cerrar Sesión
+    </button>
+  </div>
+  <h1>Sistema de gestión</h1>
+  <div class="card-container">
+    <div class="card card-crear" *ngIf="rol === '1'">
+      <div class="icon-container">
+        <i class="fas fa-user-plus"></i>
+      </div>
+      <h2>Crear cliente</h2>
+      <button routerLink="/crearCliente">Ir a crear cliente</button>
+    </div>
+    <div class="card card-crear" *ngIf="rol === '1'">
+      <div class="icon-container">
+        <i class="fas fa-user-plus"></i>
+      </div>
+      <h2>Crear usuario</h2>
+      <button routerLink="/crearUsuario">Ir a crear usuario</button>
+    </div>
+    <div class="card card-listar">
+      <div class="icon-container">
+        <i class="fas fa-list-ul"></i>
+      </div>
+      <h2>Listar clientes</h2>
+      <button routerLink="/listarClientes">Ir a listar clientes</button>
+    </div>
+    <div class="card card-listar" *ngIf="rol === '1'">
+      <div class="icon-container">
+        <i class="fas fa-list-ul"></i>
+      </div>
+      <h2>Listar usuarios</h2>
+      <button routerLink="/listarUsuarios">Ir a listar usuarios</button>
+    </div>
+<!--     <div class="card card-actualizar" *ngIf="rol === '1'">
+      <div class="icon-container">
+        <i class="fas fa-user-edit"></i>
+      </div>
+      <h2>Actualizar clientes</h2>
+      <button routerLink="/actualizarCliente">Ir a actualizar clientes</button>
+    </div>
+    <div class="card card-actualizar" *ngIf="rol === '1'">
+      <div class="icon-container">
+        <i class="fas fa-user-edit"></i>
+      </div>
+      <h2>Actualizar usuarios</h2>
+      <button routerLink="/actualizarUsuario">Ir a actualizar usuarios</button>
+    </div> -->
+  </div>
+</div>

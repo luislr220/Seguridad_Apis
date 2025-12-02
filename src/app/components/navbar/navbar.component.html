@@ -1,0 +1,100 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-logo">
+      <a routerLink="/home">
+        <i class="fas fa-users"></i>
+        <span>Sistema de gestión</span>
+      </a>
+    </div>
+    <div class="navbar-menu">
+      <a
+        routerLink="/home"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="navbar-item"
+        *ngIf="rol === '1'"
+      >
+        <i class="fas fa-home"></i> Inicio
+      </a>
+      
+      <!-- Dropdown Crear -->
+      <div class="user-dropdown-container create-dropdown-container" *ngIf="rol === '1'">
+        <button class="navbar-item user-btn" (click)="toggleCreateDropdown($event)">
+          <i class="fas fa-plus-circle"></i> Crear <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="user-dropdown nav-dropdown" *ngIf="showCreateDropdown" (click)="$event.stopPropagation()">
+          <a 
+            routerLink="/crearCliente" 
+            class="dropdown-item" 
+            (click)="closeDropdown($event)"
+          >
+            <i class="fas fa-user-plus"></i> Cliente
+          </a>
+          <div class="dropdown-divider"></div>
+          <a 
+            routerLink="/crearUsuario" 
+            class="dropdown-item" 
+            (click)="closeDropdown($event)"
+          >
+            <i class="fas fa-user-plus"></i> Usuario
+          </a>
+        </div>
+      </div>
+      
+      <!-- Dropdown Listar -->
+      <div class="user-dropdown-container list-dropdown-container">
+        <button class="navbar-item user-btn" (click)="toggleListDropdown($event)">
+          <i class="fas fa-list"></i> Listar <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="user-dropdown nav-dropdown" *ngIf="showListDropdown" (click)="$event.stopPropagation()">
+          <a 
+            routerLink="/listarClientes" 
+            class="dropdown-item" 
+            (click)="closeDropdown($event)"
+          >
+            <i class="fas fa-list-ul"></i> Clientes
+          </a>
+          <div class="dropdown-divider" *ngIf="rol === '1'"></div>
+          <a 
+            routerLink="/listarUsuarios" 
+            class="dropdown-item" 
+            *ngIf="rol === '1'"
+            (click)="closeDropdown($event)"
+          >
+            <i class="fas fa-list-ul"></i> Usuarios
+          </a>
+        </div>
+      </div>
+      
+      <!-- Dropdown usuario -->
+      <div class="user-dropdown-container">
+        <button class="navbar-item user-btn" (click)="toggleUserDropdown($event)">
+          <i class="fas fa-user-circle"></i> Usuario
+        </button>
+        <div class="user-dropdown" *ngIf="showUserDropdown" (click)="$event.stopPropagation()">
+          <div class="user-info">
+            <div class="user-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <div class="user-details">
+              <span class="user-name">{{ username }}</span>
+              <span class="user-email">{{ email }}</span>
+            </div>
+          </div>
+          <div class="dropdown-divider"></div>
+          <div class="theme-toggle">
+            <span>Tema:</span>
+            <button class="theme-btn" (click)="toggleTheme()">
+              <i class="fas" [ngClass]="currentTheme === 'dark' ? 'fa-sun' : 'fa-moon'"></i>
+              {{ currentTheme === 'dark' ? 'Claro' : 'Oscuro' }}
+            </button>
+          </div>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item logout-btn" (click)="cerrarSesion()">
+            <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

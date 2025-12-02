@@ -1,0 +1,66 @@
+<div class="container">
+  <h1>Registro</h1>
+  <div class="form-card">
+    <form (ngSubmit)="onSubmit()" class="form-layout">
+      <div class="form-group">
+        <label for="username">Nombre</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          [(ngModel)]="username"
+          placeholder="Ingrese el nombre de usuario"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="Contraseña">Contraseña</label>
+        <div class="password-input">
+          <input
+            [type]="mostrarPassword1 ? 'text' : 'password'"
+            id="password"
+            name="password"
+            [(ngModel)]="password1"
+            placeholder="Ingresa la contrasña"
+          />
+          <i
+            class="fas"
+            [class.fa-eye]="!mostrarPassword1"
+            [class.fa-eye-slash]="mostrarPassword1"
+            (click)="togglePassword1()"
+          ></i>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="Contraseña">Confirmar contraseña</label>
+        <div class="password-input">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Ingresa la contrasña"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="correo">Correo Electrónico</label>
+        <input
+          type="email"
+          id="correo"
+          name="correo_electronico"
+          [(ngModel)]="correoElectronico"
+          placeholder="ejemplo@correo.com"
+        />
+      </div>
+
+      <button type="submit" [disabled]="estaCargando">
+        <span class="button-spinner" *ngIf="estaCargando"></span
+        ><i class="fas fa-save" *ngIf="!estaCargando"></i>
+        {{ estaCargando ? "Registrando..." : "Registrarme" }}
+      </button>
+    </form>
+  </div>
+</div>

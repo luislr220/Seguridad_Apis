@@ -1,0 +1,276 @@
+<app-navbar></app-navbar>
+<div class="container">
+  <h1>Filtrar usuarios</h1>
+  <div class="form-card">
+    <form (ngSubmit)="onFilter()" class="form-layout">
+      <div class="form-group">
+        <label for="username">Nombre de usuario</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          [(ngModel)]="username"
+          placeholder="Filtrar por nombre de usuario"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="tamanoPagina">Elementos por página</label>
+        <input
+          type="number"
+          id="tamanoPagina"
+          name="tamanoPagina"
+          [(ngModel)]="tamanoPagina"
+          min="1"
+          placeholder="Cantidad de elementos"
+        />
+      </div>
+
+      <div class="form-group full-width">
+        <button type="submit" class="btn-filtrar">
+          <i class="fas fa-filter"></i> Filtrar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Tabla real cuando ya se cargaron los datos -->
+  <div *ngIf="!loading" class="resultados-container">
+    <h2>Usuarios</h2>
+    
+    <div *ngIf="usuarios.length > 0">
+      <!-- Info de paginación y controles -->
+      <div class="pagination-container">
+        <div class="pagination-info">
+          <p>
+            <strong>Total de Páginas: </strong>
+            <span class="number">{{ totalPaginas }}</span>
+          </p>
+          <p>
+            <strong>Total de Elementos: </strong>
+            <span class="number">{{ totalElements }}</span>
+          </p>
+        </div>
+        
+        <!-- Controles de paginación -->
+        <div class="pagination-controls">
+          <button 
+            class="btn-paginate" 
+            [disabled]="pagina <= 0" 
+            (click)="cambiarPagina(pagina - 1)">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <span class="page-number">{{ pagina + 1 }}</span>
+          <button 
+            class="btn-paginate" 
+            [disabled]="pagina >= totalPaginas - 1" 
+            (click)="cambiarPagina(pagina + 1)">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Estado</th>
+            <th>Correo Electrónico</th>
+            <th>Rol</th>
+            <th>Ver datos cliente</th>
+            <th>Eliminar cliente</th>
+            <th>Actualizar usuario</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let usuario of usuarios">
+            <td>{{ usuario.username }}</td>
+            <td>{{ usuario.status }}</td>
+            <td>{{ usuario.correoElectronico }}</td>
+            <td>{{ usuario.rol }}</td>
+            <td>
+              <i class="eye-icon fas fa-eye" (click)="abrirModal(usuario)"></i>
+            </td>
+            <td>
+              <i
+                class="trash-icon fas fa-trash"
+                (click)="confirmarEliminacion(usuario)"
+              ></i>
+            </td>
+            <td>
+              <i class="fa-solid fa-pen-to-square edit-icon" (click)="abrirModalEdicion(usuario)"></i>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- Si la lista está vacía -->
+    <div *ngIf="usuarios.length === 0 && !loading" class="empty-message">
+      <i class="fas fa-search"></i>
+      <p>No se encontraron usuarios con los criterios de búsqueda indicados.</p>
+      <button class="btn-retry" (click)="resetearFiltros()">
+        <i class="fas fa-sync-alt"></i> Mostrar todos los usuarios
+      </button>
+    </div>
+  </div>
+
+  <!-- Skeleton loader para cuando se está cargando -->
+  <div *ngIf="loading" class="resultados-container">
+    <h2>Usuarios</h2>
+    <div class="pagination-container">
+      <div class="pagination-info">
+        <p>
+          <strong>Total de Páginas: </strong>
+          <span class="number skeleton-text"></span>
+        </p>
+        <p>
+          <strong>Total de Elementos: </strong>
+          <span class="number skeleton-text"></span>
+        </p>
+      </div>
+      <div class="pagination-controls skeleton">
+        <div class="skeleton-box btn-paginate"></div>
+        <div class="skeleton-box page-number"></div>
+        <div class="skeleton-box btn-paginate"></div>
+      </div>
+    </div>
+    <table>
+      <tbody>
+        <!-- mostramos 5 filas de skeleton -->
+        <tr *ngFor="let i of [1, 2, 3, 4, 5]">
+          <td><div class="skeleton-box"></div></td>
+          <td><div class="skeleton-box"></div></td>
+          <td><div class="skeleton-box"></div></td>
+          <td><div class="skeleton-box"></div></td>
+          <td><div class="skeleton-box"></div></td>
+          <td><div class="skeleton-box"></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MODAL PARA VER LOS DATOS COMPLETOS DEL USUARIO -->
+  <div *ngIf="modalVisible" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Detalles del usuario</h2>
+        <span class="close" (click)="cerrarModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <p><strong>ID:</strong> {{ usuarioSeleccionado.id }}</p>
+        <p><strong>Nombre:</strong> {{ usuarioSeleccionado.username }}</p>
+        <p><strong>Estado:</strong> {{ usuarioSeleccionado.status }}</p>
+        <p>
+          <strong>Correo Electrónico:</strong>
+          {{ usuarioSeleccionado.correoElectronico }}
+        </p>
+        <p><strong>Rol:</strong> {{ usuarioSeleccionado.rol }}</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancelar" (click)="cerrarModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PARA LA PETICIÓN DE ELIMINAR -->
+  <div *ngIf="usuarioAEliminar" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Confirmar Eliminación</h2>
+        <span class="close" (click)="usuarioAEliminar = null">&times;</span>
+      </div>
+      <div class="modal-body">
+        <p>
+          ¿Estás seguro que quieres eliminar a
+          <strong>{{ usuarioAEliminar.username }}</strong> con el correo
+          <strong>{{ usuarioAEliminar.correoElectronico }}</strong>?
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancelar" (click)="usuarioAEliminar = null">
+          Cancelar
+        </button>
+        <button class="btn-danger" (click)="eliminarCliente()">
+          <i class="fas fa-trash"></i> Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ACTUALIZAR LOS DATOS DEL USUARIO -->
+  <div *ngIf="modalEdicionVisible" class="modal-overlay">
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <h2>Actualización del usuario</h2>
+        <span class="close" (click)="cerrarModalEdicion()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="actualizarUsuario()" class="form-update">
+          <div class="form-group">
+            <label for="nuevoUsername">Actualizar nombre</label>
+            <input
+              type="text"
+              id="nuevoUsername"
+              name="nuevoUsername"
+              [(ngModel)]="nuevoUsername"
+              placeholder="Ingrese nuevo nombre de usuario (opcional)"
+            />
+          </div>
+          
+          <div class="form-group">
+            <label for="nuevoPassword">Actualizar contraseña</label>
+            <input
+              type="password"
+              id="nuevoPassword"
+              name="nuevoPassword"
+              [(ngModel)]="nuevoPassword"
+              placeholder="Ingrese nueva contraseña (opcional)"
+            />
+          </div>
+          
+          <div class="form-group">
+            <label for="nuevoCorreo">Actualizar correo</label>
+            <input
+              type="email"
+              id="nuevoCorreo"
+              name="nuevoCorreo"
+              [(ngModel)]="nuevoCorreo"
+              placeholder="Ingrese nuevo correo (opcional)"
+            />
+          </div>
+          
+          <div class="form-group">
+            <label for="nuevoEstado">Actualizar estado</label>
+            <select
+              id="nuevoEstado"
+              name="nuevoEstado"
+              [(ngModel)]="nuevoEstado"
+            >
+              <option [ngValue]="true">Activo</option>
+              <option [ngValue]="false">Inactivo</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="nuevoRol">Actualizar rol</label>
+            <select
+              id="nuevoRol"
+              name="nuevoRol"
+              [(ngModel)]="nuevoRol"
+            >
+              <option value="1">Administrador</option>
+              <option value="2">Empleado</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancelar" (click)="cerrarModalEdicion()">Cancelar</button>
+        <button class="btn-actualizar" (click)="actualizarUsuario()">
+          <i class="fas fa-sync-alt"></i> Actualizar Usuario
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

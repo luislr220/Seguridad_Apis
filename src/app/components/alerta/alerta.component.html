@@ -1,0 +1,21 @@
+<div class="alert-container">
+  <div
+    *ngFor="let alerta of alertas"
+    class="alert"
+    [ngClass]="getAlertClass(alerta)"
+    role="alert"
+  >
+    <div class="alert-header">
+      <h4 class="alert-title">{{ alerta.title }}</h4>
+      <button
+        *ngIf="dismissible"
+        type="button"
+        class="close"
+        (click)="close(alerta)"
+      >
+        &times;
+      </button>
+    </div>
+    <p class="alert-message">{{ alerta.message }}</p>
+  </div>
+</div>

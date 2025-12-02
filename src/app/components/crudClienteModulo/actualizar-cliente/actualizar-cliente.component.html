@@ -1,0 +1,416 @@
+<app-navbar></app-navbar>
+<div class="container">
+  <h1>Actualizar cliente</h1>
+  <div class="card-container">
+    <div class="card card-correo">
+      <div class="icon-container">
+        <i class="fas fa-envelope"></i>
+      </div>
+      <h2>Actualizar correo</h2>
+      <button (click)="mostrarModal('correo')">
+        <i class="fas fa-edit"></i> Actualizar Correo
+      </button>
+    </div>
+
+    <div class="card card-nombre">
+      <div class="icon-container">
+        <i class="fas fa-user"></i>
+      </div>
+      <h2>Actualizar nombre</h2>
+      <button (click)="mostrarModal('nombre')">
+        <i class="fas fa-edit"></i> Actualizar Nombre
+      </button>
+    </div>
+
+    <div class="card card-apellido">
+      <div class="icon-container">
+        <i class="fas fa-user-tag"></i>
+      </div>
+      <h2>Actualizar apellido</h2>
+      <button (click)="mostrarModal('apellido')">
+        <i class="fas fa-edit"></i> Actualizar Apellido
+      </button>
+    </div>
+
+    <div class="card card-direccion">
+      <div class="icon-container">
+        <i class="fas fa-map-marker-alt"></i>
+      </div>
+      <h2>Actualizar dirección</h2>
+      <button (click)="mostrarModal('direccion')">
+        <i class="fas fa-edit"></i> Actualizar Dirección
+      </button>
+    </div>
+
+    <div class="card card-telefono">
+      <div class="icon-container">
+        <i class="fas fa-phone"></i>
+      </div>
+      <h2>Actualizar teléfono</h2>
+      <button (click)="mostrarModal('telefono')">
+        <i class="fas fa-edit"></i> Actualizar Teléfono
+      </button>
+    </div>
+
+    <div class="card card-estado">
+      <div class="icon-container">
+        <i class="fas fa-toggle-on"></i>
+      </div>
+      <h2>Actualizar estado</h2>
+      <button (click)="mostrarModal('estado')">
+        <i class="fas fa-edit"></i> Actualizar Estado
+      </button>
+    </div>
+
+    <div class="card card-completo">
+      <div class="icon-container">
+        <i class="fas fa-user-edit"></i>
+      </div>
+      <h2>Actualización completa</h2>
+      <button (click)="mostrarModal('completo')">
+        <i class="fas fa-edit"></i> Actualización Completa
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para actualizar correo -->
+<div class="modal" *ngIf="modalActual === 'correo'">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Actualizar correo electrónico</h2>
+      <span class="close" (click)="cerrarModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <form (ngSubmit)="actualizarCorreo()">
+        <div class="form-group">
+          <label for="correoActual1">Correo actual</label>
+          <input
+            type="email"
+            id="correoActual1"
+            name="correoActual1"
+            [(ngModel)]="correoActual"
+            placeholder="correo@actual.com"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="nuevoCorreo1">Nuevo correo</label>
+          <input
+            type="email"
+            id="nuevoCorreo1"
+            name="nuevoCorreo1"
+            [(ngModel)]="nuevoCorreo"
+            placeholder="nuevo@correo.com"
+            required
+          />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancelar" (click)="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn-actualizar">
+            <i class="fas fa-sync-alt"></i> Actualizar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para actualizar nombre -->
+<div class="modal" *ngIf="modalActual === 'nombre'">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Actualizar nombre</h2>
+      <span class="close" (click)="cerrarModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <form (ngSubmit)="actualizarNombre()">
+        <div class="form-group">
+          <label for="correoActual2">Correo del cliente</label>
+          <input
+            type="email"
+            id="correoActual2"
+            name="correoActual2"
+            [(ngModel)]="correoActual"
+            placeholder="correo@actual.com"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="nombre">Nuevo nombre</label>
+          <input 
+            type="text" 
+            id="nombre" 
+            name="nombre" 
+            [(ngModel)]="nombre" 
+            placeholder="Nuevo nombre"
+            required
+          />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancelar" (click)="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn-actualizar">
+            <i class="fas fa-sync-alt"></i> Actualizar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para actualizar apellido -->
+<div class="modal" *ngIf="modalActual === 'apellido'">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Actualizar apellido</h2>
+      <span class="close" (click)="cerrarModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <form (ngSubmit)="actualizarApellido()">
+        <div class="form-group">
+          <label for="correoActual3">Correo del cliente</label>
+          <input
+            type="email"
+            id="correoActual3"
+            name="correoActual3"
+            [(ngModel)]="correoActual"
+            placeholder="correo@actual.com"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="apellido">Nuevo apellido</label>
+          <input
+            type="text"
+            id="apellido"
+            name="apellido"
+            [(ngModel)]="apellido"
+            placeholder="Nuevo apellido"
+            required
+          />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancelar" (click)="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn-actualizar">
+            <i class="fas fa-sync-alt"></i> Actualizar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para actualizar dirección -->
+<div class="modal" *ngIf="modalActual === 'direccion'">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Actualizar dirección</h2>
+      <span class="close" (click)="cerrarModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <form (ngSubmit)="actualizarDireccion()">
+        <div class="form-group">
+          <label for="correoActual4">Correo del cliente</label>
+          <input
+            type="email"
+            id="correoActual4"
+            name="correoActual4"
+            [(ngModel)]="correoActual"
+            placeholder="correo@actual.com"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="direccion">Nueva dirección</label>
+          <input
+            type="text"
+            id="direccion"
+            name="direccion"
+            [(ngModel)]="direccion"
+            placeholder="Nueva dirección"
+            required
+          />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancelar" (click)="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn-actualizar">
+            <i class="fas fa-sync-alt"></i> Actualizar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para actualizar teléfono -->
+<div class="modal" *ngIf="modalActual === 'telefono'">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Actualizar teléfono</h2>
+      <span class="close" (click)="cerrarModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <form (ngSubmit)="actualizarTelefono()">
+        <div class="form-group">
+          <label for="correoActual5">Correo del cliente</label>
+          <input
+            type="email"
+            id="correoActual5"
+            name="correoActual5"
+            [(ngModel)]="correoActual"
+            placeholder="correo@actual.com"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="telefono">Nuevo teléfono</label>
+          <input
+            type="tel"
+            id="telefono"
+            name="telefono"
+            [(ngModel)]="telefono"
+            placeholder="Nuevo teléfono"
+            required
+          />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancelar" (click)="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn-actualizar">
+            <i class="fas fa-sync-alt"></i> Actualizar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para actualizar estado -->
+<div class="modal" *ngIf="modalActual === 'estado'">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Actualizar estado</h2>
+      <span class="close" (click)="cerrarModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <form (ngSubmit)="actualizarEstado()">
+        <div class="form-group">
+          <label for="correoActual6">Correo del cliente</label>
+          <input
+            type="email"
+            id="correoActual6"
+            name="correoActual6"
+            [(ngModel)]="correoActual"
+            placeholder="correo@actual.com"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="estado">Nuevo estado</label>
+          <select id="estado" name="estado" [(ngModel)]="estado" required>
+            <option [ngValue]="true">Activo</option>
+            <option [ngValue]="false">Inactivo</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancelar" (click)="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn-actualizar">
+            <i class="fas fa-sync-alt"></i> Actualizar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para actualización completa -->
+<div class="modal modal-lg" *ngIf="modalActual === 'completo'">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Actualización completa de cliente</h2>
+      <span class="close" (click)="cerrarModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <form (ngSubmit)="onSubmit()" class="form-completo">
+        <div class="form-group">
+          <label for="correoActualCompleto">Correo del usuario a actualizar</label>
+          <input
+            type="text"
+            id="correoActualCompleto"
+            name="correoActualCompleto"
+            [(ngModel)]="correoActual"
+            placeholder="correo@actual.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="nombreCompleto">Nombre</label>
+          <input type="text" id="nombreCompleto" name="nombreCompleto" [(ngModel)]="nombre" placeholder="Nuevo nombre"/>
+        </div>
+
+        <div class="form-group">
+          <label for="apellidoCompleto">Apellido</label>
+          <input
+            type="text"
+            id="apellidoCompleto"
+            name="apellidoCompleto"
+            [(ngModel)]="apellido"
+            placeholder="Nuevo apellido"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="nuevoCorreoCompleto">Nuevo correo electrónico</label>
+          <input
+            type="email"
+            id="nuevoCorreoCompleto"
+            name="nuevoCorreoCompleto"
+            [(ngModel)]="nuevoCorreo"
+            placeholder="Nuevo correo"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="direccionCompleto">Dirección</label>
+          <input
+            type="text"
+            id="direccionCompleto"
+            name="direccionCompleto"
+            [(ngModel)]="direccion"
+            placeholder="Nueva dirección"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="telefonoCompleto">Teléfono</label>
+          <input
+            type="tel"
+            id="telefonoCompleto"
+            name="telefonoCompleto"
+            [(ngModel)]="telefono"
+            placeholder="Nuevo teléfono"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="estadoCompleto">Estado</label>
+          <select id="estadoCompleto" name="estadoCompleto" [(ngModel)]="estado">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="true">Activo</option>
+            <option [ngValue]="false">Inactivo</option>
+          </select>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-cancelar" (click)="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn-actualizar">
+            <i class="fas fa-sync-alt"></i> Actualizar Cliente
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Fondo oscuro que aparece detrás del modal -->
+<div class="modal-backdrop" *ngIf="modalActual !== ''"></div>

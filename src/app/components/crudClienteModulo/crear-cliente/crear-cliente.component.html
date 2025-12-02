@@ -1,0 +1,69 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+  <h1>Crear Cliente</h1>
+  <div class="form-card">
+    <form (ngSubmit)="onSubmit()" class="form-layout">
+      <div class="form-group">
+        <label for="nombre">Nombre</label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          [(ngModel)]="nombre"
+          placeholder="Ingrese el nombre"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="apellido">Apellido</label>
+        <input
+          type="text"
+          id="apellido"
+          name="apellido"
+          [(ngModel)]="apellido"
+          placeholder="Ingrese el apellido"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="correo">Correo Electrónico</label>
+        <input
+          type="email"
+          id="correo"
+          name="correo_electronico"
+          [(ngModel)]="correoElectronico"
+          placeholder="ejemplo@correo.com"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="direccion">Dirección</label>
+        <input
+          type="text"
+          id="direccion"
+          name="direccion"
+          [(ngModel)]="direccion"
+          placeholder="Ingrese la dirección"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="telefono">Teléfono</label>
+        <input
+          type="tel"
+          id="telefono"
+          name="telefono"
+          [(ngModel)]="telefono"
+          placeholder="Ingrese el teléfono"
+        />
+      </div>
+
+      <button type="submit" [disabled]="estaCargando">
+        <span class="button-spinner" *ngIf="estaCargando"></span
+        ><i class="fas fa-save" *ngIf="!estaCargando"></i>
+        {{ estaCargando ? "Guardando..." : "Guardar Cliente" }}
+      </button>
+    </form>
+  </div>
+</div>
